@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #2c1623, #12090e);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: #ff8fa3;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #d8c3c8;
+    font-size: 0.95rem;
+}
+
+/* Grille du calendrier */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 750px;
+}
+
+.day-box {
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 143, 163, 0.3);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    user-select: none;
+}
+
+.day-box .day-number {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.day-box .month-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* Case disponible (aujourd'hui ou passée) */
+.day-box.unlocked:hover {
+    transform: translateY(-5px) scale(1.03);
+    background: rgba(255, 143, 163, 0.2);
+    border-color: #ff8fa3;
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+}
+
+/* Case du jour même (mise en valeur) */
+.day-box.today {
+    border-color: #ff4d6d;
+    background: rgba(255, 77, 109, 0.25);
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+}
+
+/* Case déjà ouverte */
+.day-box.opened {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #a8969b;
+}
+
+.day-box.opened::after {
+    content: "💌";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 0.9rem;
+}
+
+/* Case verrouillée (futur) */
+.day-box.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.day-box.locked::after {
+    content: "🔒";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 0.85rem;
+}
+
+/* Animation de secousse si verrouillé */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Modale */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 1rem;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 550px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ff8fa3;
+}
+
+.instruction {
+    font-size: 1rem;
+    color: #ffccd5;
+    margin-bottom: 1.5rem;
+    min-height: 1.5rem;
+    transition: opacity 0.2s;
+}
+
+.image-container {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container:hover {
+    transform: scale(1.03);
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+    /* Rend le fond noir des images transparent sur le fond sombre */
+    mix-blend-mode: lighten; 
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Désactive le mode lighten sur le mot final pour garder les couleurs fidèles */
+.image-container img.final-note {
+    mix-blend-mode: normal;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Notification Toast */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    background: #ff4d6d;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 200;
+}
+
+.toast.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}

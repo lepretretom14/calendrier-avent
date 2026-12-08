@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier de l'Avent ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Mes petits mots avant Noël à l'intention de Mme Royaux Zoéline !</h1>
+        <p>Une petite case à ouvrir chaque jour du 8 au 24 décembre, une légère pensée pour toi... 🥰</p>
+    </header>
+
+    <main class="calendar-grid" id="calendar"></main>
+
+    <!-- Fenêtre d'ouverture (Modale) -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-btn" class="close-btn" title="Fermer">&times;</button>
+            <p id="instruction-text" class="instruction">Clique sur la boule de papier pour la déplier... 📃</p>
+            
+            <div class="image-container" id="paper-stage">
+                <img id="stage-image" src="" alt="Surprise">
+            </div>
+        </div>
+    </div>
+
+    <!-- Message d'alerte si la date n'est pas encore passée -->
+    <div id="toast" class="toast hidden">Patience ! Ce n'est pas encore le bon jour 🤫</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
