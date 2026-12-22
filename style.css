@@ -229,3 +229,22 @@ header p {
     transform: translateY(20px);
     pointer-events: none;
 }
+
+
+/* Bouton de téléchargement du 23 décembre */
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #ff4d6d;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.download-btn:hover {
+    background: #ff8fa3;
+    transform: scale(1.05);
+}
