@@ -66,26 +66,21 @@ for (let day = START_DAY; day <= END_DAY; day++) {
 }
 
 
+
 function openCase(caseIndex, boxElement) {
+    activeCaseNumber = caseIndex;
+    currentStep = 1;
 
-    // La case du 23 décembre correspond à caseIndex 16
-    if (caseIndex === 1) {
-        const link = document.createElement("a");
-        link.href = "2nd_mounth.pdf";
-        link.download = "2nd_mounth.pdf";
+    updateModalStage();
+    modal.classList.remove("hidden");
 
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        if (!openedCases.includes(caseIndex)) {
-            openedCases.push(caseIndex);
-            localStorage.setItem("openedAdventCases", JSON.stringify(openedCases));
-            boxElement.classList.add("opened");
-        }
-
-        return;
+    if (!openedCases.includes(caseIndex)) {
+        openedCases.push(caseIndex);
+        localStorage.setItem("openedAdventCases", JSON.stringify(openedCases));
+        boxElement.classList.add("opened");
     }
+}
+
 
     // Fonctionnement normal pour toutes les autres cases
     activeCaseNumber = caseIndex;
@@ -128,7 +123,15 @@ function updateModalStage() {
         instructionText.textContent = "❤️";
         paperStage.style.cursor = "default";
     }
+
+    // Afficher le bouton uniquement pour le 23 décembre
+    if (activeCaseNumber === 16 && currentStep === 3) {
+        downloadBtn.classList.remove("hidden");
+    } else {
+        downloadBtn.classList.add("hidden");
+    }
 }
+
 
 // Aide au diagnostic si un fichier image est introuvable
 stageImage.addEventListener("error", () => {
