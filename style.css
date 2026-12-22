@@ -248,3 +248,7 @@ header p {
     background: #ff8fa3;
     transform: scale(1.05);
 }
+
+.download-btn[hidden] {
+    display: none !important;
+}
