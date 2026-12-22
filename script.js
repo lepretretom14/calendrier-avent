@@ -104,6 +104,7 @@ paperStage.addEventListener("click", () => {
     }
 });
 
+
 function updateModalStage() {
     stageImage.style.animation = "none";
     void stageImage.offsetWidth;
@@ -124,13 +125,10 @@ function updateModalStage() {
         paperStage.style.cursor = "default";
     }
 
-    // Afficher le bouton uniquement pour le 23 décembre
-    if (activeCaseNumber === 16 && currentStep === 3) {
-        downloadBtn.classList.remove("hidden");
-    } else {
-        downloadBtn.classList.add("hidden");
-    }
+    // Le bouton n'est visible que pour la case du 23 décembre
+    downloadBtn.hidden = !(activeCaseNumber === 16 && currentStep === 3);
 }
+
 
 
 // Aide au diagnostic si un fichier image est introuvable
