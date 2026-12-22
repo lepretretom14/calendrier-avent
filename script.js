@@ -68,7 +68,7 @@ for (let day = START_DAY; day <= END_DAY; day++) {
 function openCase(caseIndex, boxElement) {
 
     // La case du 23 décembre correspond à caseIndex 16
-    if (caseIndex === 16) {
+    if (caseIndex === 1) {
         const link = document.createElement("a");
         link.href = "2nd_mounth.pdf";
         link.download = "2nd_mounth.pdf";
