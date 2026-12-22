@@ -71,12 +71,31 @@ for (let day = START_DAY; day <= END_DAY; day++) {
     calendarContainer.appendChild(box);
 }
 
+
 function openCase(caseIndex, boxElement) {
+
+    // La case du 23 décembre correspond à caseIndex 16
+    if (caseIndex === 16) {
+        const link = document.createElement("a");
+        link.href = "2nd_mounth.pdf";
+        link.download = "2nd_mounth.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        if (!openedCases.includes(caseIndex)) {
+            openedCases.push(caseIndex);
+            localStorage.setItem("openedAdventCases", JSON.stringify(openedCases));
+            boxElement.classList.add("opened");
+        }
+
+        return;
+    }
+
+    // Fonctionnement normal pour toutes les autres cases
     activeCaseNumber = caseIndex;
     currentStep = 1;
-
-    // Cacher le bouton à chaque ouverture de case
-    downloadBtn.hidden = true;
 
     updateModalStage();
     modal.classList.remove("hidden");
@@ -87,6 +106,7 @@ function openCase(caseIndex, boxElement) {
         boxElement.classList.add("opened");
     }
 }
+
 
 // Cliquer sur la boule de papier
 paperStage.addEventListener("click", () => {
