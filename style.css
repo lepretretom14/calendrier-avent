@@ -68,7 +68,7 @@ header p {
     opacity: 0.8;
 }
 
-/* Case disponible (aujourd'hui ou passée) */
+/* Case disponible */
 .day-box.unlocked:hover {
     transform: translateY(-5px) scale(1.03);
     background: rgba(255, 143, 163, 0.2);
@@ -76,7 +76,7 @@ header p {
     box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
 }
 
-/* Case du jour même (mise en valeur) */
+/* Case du jour */
 .day-box.today {
     border-color: #ff4d6d;
     background: rgba(255, 77, 109, 0.25);
@@ -98,7 +98,7 @@ header p {
     font-size: 0.9rem;
 }
 
-/* Case verrouillée (futur) */
+/* Case verrouillée */
 .day-box.locked {
     opacity: 0.45;
     cursor: not-allowed;
@@ -113,7 +113,7 @@ header p {
     font-size: 0.85rem;
 }
 
-/* Animation de secousse si verrouillé */
+/* Animation de secousse */
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-6px); }
@@ -194,12 +194,11 @@ header p {
     max-width: 100%;
     max-height: 70vh;
     border-radius: 12px;
-    /* Rend le fond noir des images transparent sur le fond sombre */
-    mix-blend-mode: lighten; 
+    mix-blend-mode: lighten;
     animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Désactive le mode lighten sur le mot final pour garder les couleurs fidèles */
+/* Couleurs fidèles pour le mot final */
 .image-container img.final-note {
     mix-blend-mode: normal;
 }
@@ -209,7 +208,30 @@ header p {
     100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
-/* Notification Toast */
+/* Bouton de téléchargement */
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #ff4d6d;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.download-btn:hover {
+    background: #ff8fa3;
+    transform: scale(1.05);
+}
+
+/* Sécurité : cacher réellement le bouton */
+.download-btn[hidden] {
+    display: none !important;
+}
+
+/* Notification */
 .toast {
     position: fixed;
     bottom: 25px;
@@ -228,27 +250,4 @@ header p {
     opacity: 0;
     transform: translateY(20px);
     pointer-events: none;
-}
-
-
-/* Bouton de téléchargement du 23 décembre */
-.download-btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 25px;
-    background: #ff4d6d;
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.download-btn:hover {
-    background: #ff8fa3;
-    transform: scale(1.05);
-}
-
-.download-btn[hidden] {
-    display: none !important;
 }
