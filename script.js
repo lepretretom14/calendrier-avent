@@ -5,6 +5,7 @@ const stageImage = document.getElementById("stage-image");
 const paperStage = document.getElementById("paper-stage");
 const instructionText = document.getElementById("instruction-text");
 const toast = document.getElementById("toast");
+const downloadBtn = document.getElementById("download-btn");
 
 // Configuration des dates (8 au 24 décembre)
 const START_DAY = 8;
